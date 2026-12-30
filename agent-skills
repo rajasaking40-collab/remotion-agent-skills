@@ -1,0 +1,54 @@
+Tolong buatkan 5 file SKILL.md berikut langsung di dalam VM kamu pada folder /home/antigravity/.agent/skills/, lalu jadikan sebagai aturan wajib untuk proyek video Remotion saya di sesi ini:
+
+1. /home/antigravity/.agent/skills/remotion-foundation/SKILL.md
+---
+name: remotion-foundation
+description: Aturan dasar dan pondasi wajib saat membuat, mengedit, atau merender video dengan Remotion.
+---
+# Remotion Foundation Rules
+- Semua animasi harus frame-driven menggunakan useCurrentFrame(), useVideoConfig(), interpolate(), dan spring().
+- Dilarang menggunakan CSS transition atau animation yang tidak deterministik.
+- Gunakan <Sequence> dengan from dan durationInFrames yang eksplisit.
+
+2. /home/antigravity/.agent/skills/motion-graphics-core/SKILL.md
+---
+name: motion-graphics-core
+description: Panduan kamera virtual, tipografi kinetik, latar partikel, komponen UI mikro, dan animated data counter untuk video motion graphics di Remotion.
+---
+# Motion Graphics Core
+- Gunakan scale, translateX, translateY pada wrapper kanvas utama untuk simulasi kamera virtual (pan/zoom halus).
+- Tipografi kinetik wajib menggunakan spring() dengan fisika memantul.
+- Buat latar partikel dan UI micro-components sebagai kode React internal.
+- Semua angka/persentase wajib menggunakan interpolate(frame, [start, end], [from, to], { extrapolateRight: 'clamp' }).
+
+3. /home/antigravity/.agent/skills/remotion-audio-caption/SKILL.md
+---
+name: remotion-audio-caption
+description: Aturan auto-caption kata-per-kata (@remotion/captions + Whisper) serta SFX dan visualisasi audio-reactive (@remotion/media-utils).
+---
+# Audio, SFX & Auto-Caption
+- Gunakan pipeline ASR Whisper dan render subtitle per kata menggunakan @remotion/captions di dalam safe area.
+- Gunakan @remotion/media-utils untuk spektrum audio-reaktif.
+- Simpan aset suara di public/sfx/ dengan cue sheet per nomor frame dan volume jauh di bawah voiceover (0.15-0.3).
+
+4. /home/antigravity/.agent/skills/remotion-assets-guardrail/SKILL.md
+---
+name: remotion-assets-guardrail
+description: Aturan penggunaan ikon vektor, animasi SVG path (@remotion/paths + lucide-react), dan penguncian font lokal sebelum frame pertama.
+---
+# SVG, Icons & Font Loading Guardrail
+- Gunakan lucide-react untuk ikon vektor tajam dan @remotion/paths (evolvePath) untuk animasi gambar garis.
+- Prioritaskan host font lokal di public/fonts/ (staticFile()). Jika memakai @remotion/google-fonts, tahan render dengan delayRender()/continueRender().
+
+5. /home/antigravity/.agent/skills/remotion-project-qa/SKILL.md
+---
+name: remotion-project-qa
+description: Aturan proyek video vertikal (9:16), safe area, catatan progres, dan kewajiban Visual QA pada hasil render sebelum menyatakan tugas selesai.
+---
+# Project Rules & Visual QA
+- Resolusi standar: 1080x1920 (9:16), 30fps.
+- Jaga Safe Area dari tepi atas, bawah (deskripsi/navigasi), dan kanan (ikon interaksi).
+- Dilarang menyatakan video selesai hanya karena lolos compile.
+- Wajib jalankan npx remotion still pada frame awal, tengah, transisi, dan akhir untuk memastikan tidak ada teks bertumpuk, font fallback, atau elemen terpotong.
+
+Setelah selesai dibuat, konfirmasi kelima path file-nya dan sebutkan ringkasan aturan dari remotion-project-qa.
